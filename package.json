@@ -1,0 +1,51 @@
+{
+  "name": "opencode-antigravity-acp",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Experimental OpenCode V2 task-delegation tool for the official Antigravity ACP runtime.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./task": {
+      "types": "./dist/src/task/register.d.ts",
+      "import": "./dist/src/task/register.js"
+    }
+  },
+  "files": [
+    "dist/src",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test --test-timeout=10000 test/*.test.ts",
+    "probe": "tsx scripts/probe.ts",
+    "check": "npm run typecheck && npm test && npm run build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "2.12.0",
+    "zod": "^4.0.0"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": "2.4.3",
+    "effect": "4.1.0"
+  },
+  "devDependencies": {
+    "@ai-sdk/provider": "3.0.8",
+    "@opencode/plugin": "2.4.3",
+    "@types/node": "^24.0.0",
+    "effect": "4.1.0",
+    "prettier": "^3.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^6.0.2"
+  }
+}
